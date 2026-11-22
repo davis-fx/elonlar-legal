@@ -1,8 +1,250 @@
-<!DOCTYPE html>
-<html>
-<head><title>Terms of Service</title></head>
-<body>
-    <h1>Условия использования</h1>
-    <p>Приложение используется для внутренних нужд владельца. Предоставляется «как есть».</p>
-</body>
+<!doctype html>
+<!--
+  Пользовательское соглашение — статическая страница для GitHub Pages (репозиторий
+  elonlar-legal). Она не зависит от бота: ни Python, ни aiogram, ни HTTP API её не
+  обслуживают — только HTML/CSS/JS, поэтому файл можно отдать любым хостингом статики.
+
+  Тексты документов бот по-прежнему берёт из docs/legal/*.md (LegalService): страница —
+  витрина для прямой ссылки (кнопка в боте, магазины приложений), а не второй источник,
+  из которого что-то читается кодом. Ссылки на неё попадут в GET /api/config, когда
+  появится домен (ADR-0005).
+
+  Языки: ru / uz-lat (латиница) / uz-cyr (кириллица) / en. Кириллического узбекского в
+  бот-локалях нет — этот блок заводится только здесь, поэтому и заглушка общая.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пользовательское соглашение — E'lar</title>
+    <style>
+      /* Страница существует как файл, поэтому стили внутри: без сборки, без CDN и без
+         внешних шрифтов — офлайн-копия и GitHub Pages ведут себя одинаково. */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: #000000;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .page {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .tab {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid #c4c4c4;
+        border-radius: 10px;
+        background: #f5f5f5;
+        color: #000000;
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .tab:hover {
+        background: #ebebeb;
+      }
+
+      /* Активный таб — только по aria-selected: состояние живёт в одном месте, JS не
+         синхронизирует ещё и класс, а скринридер читает то же, что видит человек. */
+      .tab[aria-selected="true"] {
+        border-color: #000000;
+        background: #000000;
+        color: #ffffff;
+      }
+
+      .tab:focus-visible {
+        outline: 2px solid #000000;
+        outline-offset: 2px;
+      }
+
+      .panel[hidden] {
+        display: none;
+      }
+
+      .panel h1 {
+        margin: 0 0 16px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+
+      .panel p {
+        margin: 0 0 12px;
+      }
+
+      @media (max-width: 420px) {
+        .tab {
+          flex: 1 1 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <!--
+        Табы языков. Кнопки, а не ссылки: переключение идёт на месте, без перезагрузки и
+        без отдельных URL — так документ остаётся одним файлом, который удобно править.
+      -->
+      <div class="tabs" role="tablist" aria-label="Язык документа">
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-ru"
+          data-lang="ru"
+          aria-controls="text-ru"
+          aria-selected="true"
+        >
+          Русский
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-uz-lat"
+          data-lang="uz-lat"
+          aria-controls="text-uz-lat"
+          aria-selected="false"
+        >
+          Oʻzbekcha
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-uz-cyr"
+          data-lang="uz-cyr"
+          aria-controls="text-uz-cyr"
+          aria-selected="false"
+        >
+          Ўзбекча
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-en"
+          data-lang="en"
+          aria-controls="text-en"
+          aria-selected="false"
+        >
+          English
+        </button>
+      </div>
+
+      <!--
+        Блоки языков. Пока документ не готов, в каждом стоит заглушка TODO — её заменяет
+        юрист. lang на блоке нужен, чтобы браузер и скринридер переключали правила языка
+        вместе с табом; JS дополнительно переносит его на корень документа.
+      -->
+      <section
+        class="panel"
+        id="text-ru"
+        role="tabpanel"
+        aria-labelledby="tab-ru"
+        data-lang="ru"
+        lang="ru"
+      >
+        <h1>Пользовательское соглашение</h1>
+        <p>TODO: Вставить текст.</p>
+      </section>
+
+      <section
+        class="panel"
+        id="text-uz-lat"
+        role="tabpanel"
+        aria-labelledby="tab-uz-lat"
+        data-lang="uz-lat"
+        lang="uz-Latn"
+        hidden
+      >
+        <h1>Foydalanuvchi shartnomasi</h1>
+        <p>TODO: Вставить текст.</p>
+      </section>
+
+      <section
+        class="panel"
+        id="text-uz-cyr"
+        role="tabpanel"
+        aria-labelledby="tab-uz-cyr"
+        data-lang="uz-cyr"
+        lang="uz-Cyrl"
+        hidden
+      >
+        <h1>Фойдаланувчи шартномаси</h1>
+        <p>TODO: Вставить текст.</p>
+      </section>
+
+      <section
+        class="panel"
+        id="text-en"
+        role="tabpanel"
+        aria-labelledby="tab-en"
+        data-lang="en"
+        lang="en"
+        hidden
+      >
+        <h1>Terms of Use</h1>
+        <p>TODO: Вставить текст.</p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var tabs = document.querySelectorAll(".tab");
+        var panels = document.querySelectorAll(".panel");
+
+        /*
+          Переключение языка: выбранный блок показываем, остальные прячем атрибутом
+          hidden, активный таб помечаем aria-selected. Исходное состояние задано в
+          разметке, поэтому первые пиксели страницы не «прыгают» до выполнения скрипта.
+        */
+        function select(lang) {
+          var i;
+          var panel;
+          var active;
+
+          for (i = 0; i < tabs.length; i += 1) {
+            active = tabs[i].getAttribute("data-lang") === lang;
+            tabs[i].setAttribute("aria-selected", active ? "true" : "false");
+          }
+
+          for (i = 0; i < panels.length; i += 1) {
+            panel = panels[i];
+            active = panel.getAttribute("data-lang") === lang;
+            panel.hidden = !active;
+            if (active) {
+              // Язык корня — для переносов, автоперевода и скринридера.
+              document.documentElement.lang = panel.getAttribute("lang");
+            }
+          }
+        }
+
+        for (var i = 0; i < tabs.length; i += 1) {
+          tabs[i].addEventListener("click", function () {
+            select(this.getAttribute("data-lang"));
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>

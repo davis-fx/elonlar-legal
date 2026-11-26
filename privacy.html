@@ -10,7 +10,12 @@
   появится домен (ADR-0005).
 
   Языки: ru / uz-lat (латиница) / uz-cyr (кириллица) / en. Кириллического узбекского в
-  бот-локалях нет — этот блок заводится только здесь, поэтому и заглушка общая.
+  бот-локалях нет, поэтому этот блок существует только здесь и сверять его не с чем:
+  правки вносим сразу во все четыре редакции, иначе версии разойдутся по смыслу.
+
+  Расхождение, которое нужно закрыть: этот же текст должен лежать в docs/legal/*.md —
+  оттуда его читает бот (LegalService). Пока там заглушки, бот и эта страница показывают
+  разное, и одно из двух врёт.
 -->
 <html lang="ru">
   <head>
@@ -85,8 +90,31 @@
         line-height: 1.25;
       }
 
+      /* Дата редакции: метка под заголовком, а не часть документа — приглушена и меньше
+         кеглем, чтобы не спорить с h1. */
+      .revision-date {
+        margin: -6px 0 18px;
+        color: #5c5c5c;
+        font-size: 14px;
+      }
+
+      .panel h2 {
+        margin: 26px 0 10px;
+        font-size: 19px;
+        line-height: 1.35;
+      }
+
       .panel p {
         margin: 0 0 12px;
+      }
+
+      .panel ul {
+        margin: 0 0 12px;
+        padding-left: 22px;
+      }
+
+      .panel li {
+        margin-bottom: 6px;
       }
 
       @media (max-width: 420px) {
@@ -150,9 +178,10 @@
       </div>
 
       <!--
-        Блоки языков. Пока документ не готов, в каждом стоит заглушка TODO — её заменяет
-        юрист. lang на блоке нужен, чтобы браузер и скринридер переключали правила языка
-        вместе с табом; JS дополнительно переносит его на корень документа.
+        Блоки языков: один документ в четырёх редакциях. Структура у всех общая — h2 на
+        раздел, p на пункт, ul для перечислений, — чтобы правку можно было перенести в
+        остальные языки без переверстки. lang на блоке нужен, чтобы браузер и скринридер
+        переключали правила языка вместе с табом; JS переносит его на корень документа.
       -->
       <section
         class="panel"
@@ -163,7 +192,121 @@
         lang="ru"
       >
         <h1>Политика конфиденциальности</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Редакция от 26.11.2026</p>
+        <h2>1. Общие положения</h2>
+        <p>
+          1.1. Настоящая Политика конфиденциальности (далее — Политика) определяет порядок
+          обработки и защиты информации о пользователях Telegram-бота E'lar (@elarbot_bot)
+          (далее — Сервис).
+        </p>
+        <p>
+          1.2. Оператором персональных данных является физическое лицо (далее — Оператор).
+        </p>
+        <p>
+          1.3. Используя Сервис, Пользователь выражает согласие с условиями настоящей
+          Политики.
+        </p>
+
+        <h2>2. Какие данные мы обрабатываем</h2>
+        <p>2.1. Оператор обрабатывает следующие данные:</p>
+        <ul>
+          <li>идентификатор пользователя в Telegram (Telegram ID);</li>
+          <li>
+            имя пользователя (username), имя и фамилия из профиля Telegram (если указаны);
+          </li>
+          <li>выбранный язык интерфейса;</li>
+          <li>дату регистрации и дату последней активности;</li>
+          <li>информацию о принятии Пользовательского соглашения;</li>
+          <li>
+            данные объявлений: заголовок, описание, цена, категория, город, статус
+            объявления, количество просмотров;
+          </li>
+          <li>идентификаторы фотографий объявлений (file_id), предоставляемые Telegram;</li>
+          <li>параметры подписок на поиск (категория, город, ценовой диапазон);</li>
+          <li>информацию о жалобах (кто пожаловался, на какое объявление, причина);</li>
+          <li>
+            факт наличия переписки между пользователями (без сохранения текста сообщений).
+          </li>
+        </ul>
+        <p>2.2. Оператор не запрашивает и не обрабатывает номер телефона Пользователя.</p>
+        <p>
+          2.3. Фотографии объявлений физически не сохраняются на серверах Оператора.
+          Хранятся только их уникальные идентификаторы (file_id) для отображения через
+          Telegram.
+        </p>
+        <p>
+          2.4. Тексты сообщений между покупателем и продавцом не сохраняются на серверах
+          Оператора.
+        </p>
+
+        <h2>3. Цели обработки данных</h2>
+        <p>Данные обрабатываются исключительно для:</p>
+        <ul>
+          <li>обеспечения работы Сервиса;</li>
+          <li>размещения, поиска и отображения объявлений;</li>
+          <li>модерации контента;</li>
+          <li>защиты от спама и нарушений;</li>
+          <li>улучшения работы Сервиса;</li>
+          <li>исполнения требований законодательства.</li>
+        </ul>
+
+        <h2>4. Передача данных третьим лицам</h2>
+        <p>
+          4.1. Оператор не продаёт и не передаёт персональные данные третьим лицам в
+          коммерческих целях.
+        </p>
+        <p>4.2. Данные могут обрабатываться:</p>
+        <ul>
+          <li>на серверах, обеспечивающих работу бота;</li>
+          <li>
+            в рамках резервного копирования (копии базы данных хранятся на защищённом
+            облачном хранилище Google Drive, принадлежащем Оператору).
+          </li>
+        </ul>
+        <p>
+          4.3. Передача данных государственным органам возможна только в случаях, прямо
+          предусмотренных законодательством Республики Узбекистан.
+        </p>
+
+        <h2>5. Хранение данных</h2>
+        <p>
+          5.1. Данные хранятся в течение всего периода использования Сервиса Пользователем, а
+          также в течение срока, необходимого для исполнения требований законодательства и
+          разрешения возможных споров.
+        </p>
+        <p>
+          5.2. При удалении объявления или аккаунта данные обезличиваются или удаляются в
+          разумные сроки, за исключением случаев, когда их хранение требуется по закону.
+        </p>
+
+        <h2>6. Меры защиты</h2>
+        <p>
+          Оператор принимает разумные технические и организационные меры для защиты данных от
+          несанкционированного доступа, изменения, раскрытия или уничтожения.
+        </p>
+
+        <h2>7. Права Пользователя</h2>
+        <p>Пользователь вправе:</p>
+        <ul>
+          <li>получить информацию об обрабатываемых данных;</li>
+          <li>потребовать уточнения, блокирования или удаления своих данных;</li>
+          <li>
+            отозвать согласие на обработку данных, направив обращение Оператору через бота.
+          </li>
+        </ul>
+
+        <h2>8. Изменение Политики</h2>
+        <p>
+          Оператор вправе изменять настоящую Политику. Актуальная версия всегда доступна в
+          боте. Продолжение использования Сервиса после изменений означает согласие с новой
+          редакцией.
+        </p>
+
+        <h2>9. Контакты</h2>
+        <p>
+          По всем вопросам, связанным с обработкой персональных данных, Пользователь может
+          обращаться к Оператору через бота E'lar.
+        </p>
       </section>
 
       <section
@@ -176,7 +319,136 @@
         hidden
       >
         <h1>Maxfiylik siyosati</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Tahrir sanasi: 26.11.2026</p>
+        <h2>1. Umumiy qoidalar</h2>
+        <p>
+          1.1. Ushbu Maxfiylik siyosati (keyingi oʻrinlarda — Siyosat) E'lar Telegram-boti
+          (@elarbot_bot) (keyingi oʻrinlarda — Xizmat) foydalanuvchilari haqidagi
+          maʼlumotlarga ishlov berish va ularni himoya qilish tartibini belgilaydi.
+        </p>
+        <p>
+          1.2. Shaxsga doir maʼlumotlar operatori jismoniy shaxs hisoblanadi (keyingi
+          oʻrinlarda — Operator).
+        </p>
+        <p>
+          1.3. Xizmatdan foydalanish orqali Foydalanuvchi ushbu Siyosat shartlariga oʻz
+          roziligini bildiradi.
+        </p>
+
+        <h2>2. Biz qanday maʼlumotlarga ishlov beramiz</h2>
+        <p>2.1. Operator quyidagi maʼlumotlarga ishlov beradi:</p>
+        <ul>
+          <li>Telegramdagi foydalanuvchi identifikatori (Telegram ID);</li>
+          <li>
+            Telegram profilidagi foydalanuvchi nomi (username), ism va familiya (agar
+            koʻrsatilgan boʻlsa);
+          </li>
+          <li>tanlangan interfeys tili;</li>
+          <li>roʻyxatdan oʻtgan sana va oxirgi faollik sanasi;</li>
+          <li>Foydalanuvchi shartnomasi qabul qilinganligi haqidagi maʼlumot;</li>
+          <li>
+            eʼlonlar maʼlumotlari: sarlavha, tavsif, narx, toifa, shahar, eʼlon holati,
+            koʻrishlar soni;
+          </li>
+          <li>
+            Telegram tomonidan taqdim etiladigan eʼlon fotosuratlarining identifikatorlari
+            (file_id);
+          </li>
+          <li>qidiruv obunalari parametrlari (toifa, shahar, narx diapazoni);</li>
+          <li>
+            shikoyatlar haqidagi maʼlumotlar (kim shikoyat qilgani, qaysi eʼlonga, sababi);
+          </li>
+          <li>
+            foydalanuvchilar oʻrtasida yozishmalar mavjudligi fakti (xabarlar matni
+            saqlanmagan holda).
+          </li>
+        </ul>
+        <p>
+          2.2. Operator Foydalanuvchining telefon raqamini soʻramaydi va unga ishlov bermaydi.
+        </p>
+        <p>
+          2.3. Eʼlonlarning fotosuratlari Operator serverlarida jismonan saqlanmaydi. Ularni
+          Telegram orqali koʻrsatish uchun faqat noyob identifikatorlari (file_id) saqlanadi.
+        </p>
+        <p>
+          2.4. Xaridor va sotuvchi oʻrtasidagi xabarlar matni Operator serverlarida
+          saqlanmaydi.
+        </p>
+
+        <h2>3. Maʼlumotlarga ishlov berish maqsadlari</h2>
+        <p>Maʼlumotlarga faqat quyidagi maqsadlarda ishlov beriladi:</p>
+        <ul>
+          <li>Xizmatning ishlashini taʼminlash;</li>
+          <li>eʼlonlarni joylashtirish, qidirish va koʻrsatish;</li>
+          <li>kontentni moderatsiya qilish;</li>
+          <li>spam va qoidabuzarliklardan himoya qilish;</li>
+          <li>Xizmat faoliyatini yaxshilash;</li>
+          <li>qonunchilik talablarini bajarish.</li>
+        </ul>
+
+        <h2>4. Maʼlumotlarni uchinchi shaxslarga berish</h2>
+        <p>
+          4.1. Operator shaxsga doir maʼlumotlarni tijorat maqsadlarida uchinchi shaxslarga
+          sotmaydi va bermaydi.
+        </p>
+        <p>4.2. Maʼlumotlarga quyidagi joylarda ishlov berilishi mumkin:</p>
+        <ul>
+          <li>botning ishlashini taʼminlovchi serverlarda;</li>
+          <li>
+            zaxira nusxalash doirasida (maʼlumotlar bazasi nusxalari Operatorga tegishli
+            himoyalangan Google Drive bulutli xotirasida saqlanadi).
+          </li>
+        </ul>
+        <p>
+          4.3. Maʼlumotlarni davlat organlariga berish faqat Oʻzbekiston Respublikasi
+          qonunchiligida toʻgʻridan-toʻgʻri nazarda tutilgan hollardagina amalga oshirilishi
+          mumkin.
+        </p>
+
+        <h2>5. Maʼlumotlarni saqlash</h2>
+        <p>
+          5.1. Maʼlumotlar Foydalanuvchi Xizmatdan foydalanadigan butun davr mobaynida,
+          shuningdek, qonunchilik talablarini bajarish va yuzaga kelishi mumkin boʻlgan
+          nizolarni hal qilish uchun zarur boʻlgan muddat davomida saqlanadi.
+        </p>
+        <p>
+          5.2. Eʼlon yoki akkaunt oʻchirilganda, qonun hujjatlarida ularni saqlash talab
+          qilinadigan hollar bundan mustasno, maʼlumotlar oqilona muddatlarda
+          egasizlantiriladi yoki yoʻq qilinadi.
+        </p>
+
+        <h2>6. Himoya choralari</h2>
+        <p>
+          Operator maʼlumotlarni ruxsatsiz kirish, oʻzgartirish, oshkor qilish yoki yoʻq
+          qilishdan himoya qilish uchun oqilona texnik va tashkiliy choralarni koʻradi.
+        </p>
+
+        <h2>7. Foydalanuvchining huquqlari</h2>
+        <p>Foydalanuvchi quyidagi huquqlarga ega:</p>
+        <ul>
+          <li>ishlov berilayotgan maʼlumotlar haqida axborot olish;</li>
+          <li>
+            oʻz maʼlumotlariga aniqlik kiritish, ularni bloklash yoki yoʻq qilishni talab
+            qilish;
+          </li>
+          <li>
+            bot orqali Operatorga murojaat yuborish yoʻli bilan maʼlumotlarga ishlov berishga
+            berilgan rozilikni chaqirib olish.
+          </li>
+        </ul>
+
+        <h2>8. Siyosatni oʻzgartirish</h2>
+        <p>
+          Operator ushbu Siyosatga oʻzgartirishlar kiritish huquqiga ega. Siyosatning dolzarb
+          tahriri har doim botda mavjud. Oʻzgartirishlar kiritilgandan soʻng Xizmatdan
+          foydalanishni davom ettirish Foydalanuvchining yangi tahrirga roziligini anglatadi.
+        </p>
+
+        <h2>9. Aloqa maʼlumotlari</h2>
+        <p>
+          Shaxsga doir maʼlumotlarga ishlov berish bilan bogʻliq barcha savollar yuzasidan
+          Foydalanuvchi E'lar boti orqali Operatorga murojaat qilishi mumkin.
+        </p>
       </section>
 
       <section
@@ -189,7 +461,136 @@
         hidden
       >
         <h1>Махфийлик сиёсати</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Таҳрир санаси: 26.11.2026</p>
+        <h2>1. Умумий қоидалар</h2>
+        <p>
+          1.1. Ушбу Махфийлик сиёсати (кейинги ўринларда — Сиёсат) E'lar Telegram-боти
+          (@elarbot_bot) (кейинги ўринларда — Хизмат) фойдаланувчилари ҳақидаги
+          маълумотларга ишлов бериш ва уларни ҳимоя қилиш тартибини белгилайди.
+        </p>
+        <p>
+          1.2. Шахсга доир маълумотлар оператори жисмоний шахс ҳисобланади (кейинги
+          ўринларда — Оператор).
+        </p>
+        <p>
+          1.3. Хизматдан фойдаланиш орқали Фойдаланувчи ушбу Сиёсат шартларига ўз
+          розилигини билдиради.
+        </p>
+
+        <h2>2. Биз қандай маълумотларга ишлов берамиз</h2>
+        <p>2.1. Оператор қуйидаги маълумотларга ишлов беради:</p>
+        <ul>
+          <li>Telegramдаги фойдаланувчи идентификатори (Telegram ID);</li>
+          <li>
+            Telegram профилидаги фойдаланувчи номи (username), исм ва фамилия (агар
+            кўрсатилган бўлса);
+          </li>
+          <li>танланган интерфейс тили;</li>
+          <li>рўйхатдан ўтган сана ва охирги фаоллик санаси;</li>
+          <li>Фойдаланувчи шартномаси қабул қилинганлиги ҳақидаги маълумот;</li>
+          <li>
+            эълонлар маълумотлари: сарлавҳа, тавсиф, нарх, тоифа, шаҳар, эълон ҳолати,
+            кўришлар сони;
+          </li>
+          <li>
+            Telegram томонидан тақдим этиладиган эълон фотосуратларининг идентификаторлари
+            (file_id);
+          </li>
+          <li>қидирув обуналари параметрлари (тоифа, шаҳар, нарх диапазони);</li>
+          <li>
+            шикоятлар ҳақидаги маълумотлар (ким шикоят қилгани, қайси эълонга, сабаби);
+          </li>
+          <li>
+            фойдаланувчилар ўртасида ёзишмалар мавжудлиги факти (хабарлар матни сақланмаган
+            ҳолда).
+          </li>
+        </ul>
+        <p>
+          2.2. Оператор Фойдаланувчининг телефон рақамини сўрамайди ва унга ишлов бермайди.
+        </p>
+        <p>
+          2.3. Эълонларнинг фотосуратлари Оператор серверларида жисмонан сақланмайди.
+          Уларни Telegram орқали кўрсатиш учун фақат ноёб идентификаторлари (file_id)
+          сақланади.
+        </p>
+        <p>
+          2.4. Харидор ва сотувчи ўртасидаги хабарлар матни Оператор серверларида
+          сақланмайди.
+        </p>
+
+        <h2>3. Маълумотларга ишлов бериш мақсадлари</h2>
+        <p>Маълумотларга фақат қуйидаги мақсадларда ишлов берилади:</p>
+        <ul>
+          <li>Хизматнинг ишлашини таъминлаш;</li>
+          <li>эълонларни жойлаштириш, қидириш ва кўрсатиш;</li>
+          <li>контентни модерация қилиш;</li>
+          <li>спам ва қоидабузарликлардан ҳимоя қилиш;</li>
+          <li>Хизмат фаолиятини яхшилаш;</li>
+          <li>қонунчилик талабларини бажариш.</li>
+        </ul>
+
+        <h2>4. Маълумотларни учинчи шахсларга бериш</h2>
+        <p>
+          4.1. Оператор шахсга доир маълумотларни тижорат мақсадларида учинчи шахсларга
+          сотмайди ва бермайди.
+        </p>
+        <p>4.2. Маълумотларга қуйидаги жойларда ишлов берилиши мумкин:</p>
+        <ul>
+          <li>ботнинг ишлашини таъминловчи серверларда;</li>
+          <li>
+            захира нусхалаш доирасида (маълумотлар базаси нусхалари Операторга тегишли
+            ҳимояланган Google Drive булутли хотирасида сақланади).
+          </li>
+        </ul>
+        <p>
+          4.3. Маълумотларни давлат органларига бериш фақат Ўзбекистон Республикаси
+          қонунчилигида тўғридан-тўғри назарда тутилган ҳоллардагина амалга оширилиши
+          мумкин.
+        </p>
+
+        <h2>5. Маълумотларни сақлаш</h2>
+        <p>
+          5.1. Маълумотлар Фойдаланувчи Хизматдан фойдаланадиган бутун давр мобайнида,
+          шунингдек, қонунчилик талабларини бажариш ва юзага келиши мумкин бўлган низоларни
+          ҳал қилиш учун зарур бўлган муддат давомида сақланади.
+        </p>
+        <p>
+          5.2. Эълон ёки аккаунт ўчирилганда, қонун ҳужжатларида уларни сақлаш талаб
+          қилинадиган ҳоллар бундан мустасно, маълумотлар оқилона муддатларда
+          эгасизлантирилади ёки йўқ қилинади.
+        </p>
+
+        <h2>6. Ҳимоя чоралари</h2>
+        <p>
+          Оператор маълумотларни рухсатсиз кириш, ўзгартириш, ошкор қилиш ёки йўқ қилишдан
+          ҳимоя қилиш учун оқилона техник ва ташкилий чораларни кўради.
+        </p>
+
+        <h2>7. Фойдаланувчининг ҳуқуқлари</h2>
+        <p>Фойдаланувчи қуйидаги ҳуқуқларга эга:</p>
+        <ul>
+          <li>ишлов берилаётган маълумотлар ҳақида ахборот олиш;</li>
+          <li>
+            ўз маълумотларига аниқлик киритиш, уларни блоклаш ёки йўқ қилишни талаб қилиш;
+          </li>
+          <li>
+            бот орқали Операторга мурожаат юбориш йўли билан маълумотларга ишлов беришга
+            берилган розиликни чақириб олиш.
+          </li>
+        </ul>
+
+        <h2>8. Сиёсатни ўзгартириш</h2>
+        <p>
+          Оператор ушбу Сиёсатга ўзгартиришлар киритиш ҳуқуқига эга. Сиёсатнинг долзарб
+          таҳрири ҳар доим ботда мавжуд. Ўзгартиришлар киритилгандан сўнг Хизматдан
+          фойдаланишни давом эттириш Фойдаланувчининг янги таҳрирга розилигини англатади.
+        </p>
+
+        <h2>9. Алоқа маълумотлари</h2>
+        <p>
+          Шахсга доир маълумотларга ишлов бериш билан боғлиқ барча саволлар юзасидан
+          Фойдаланувчи E'lar боти орқали Операторга мурожаат қилиши мумкин.
+        </p>
       </section>
 
       <section
@@ -202,7 +603,126 @@
         hidden
       >
         <h1>Privacy Policy</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Revision date: 26.11.2026</p>
+        <h2>1. General Provisions</h2>
+        <p>
+          1.1. This Privacy Policy (hereinafter referred to as the "Policy") defines the
+          procedure for processing and protecting information about users of the E'lar Telegram
+          bot (@elarbot_bot) (hereinafter referred to as the "Service").
+        </p>
+        <p>
+          1.2. The personal data controller/operator is an individual (hereinafter referred to
+          as the "Operator").
+        </p>
+        <p>
+          1.3. By using the Service, the User expresses their consent to the terms of this
+          Policy.
+        </p>
+
+        <h2>2. Data We Process</h2>
+        <p>2.1. The Operator processes the following data:</p>
+        <ul>
+          <li>Telegram User ID;</li>
+          <li>
+            Telegram username, first name, and last name from the User's Telegram profile (if
+            provided);
+          </li>
+          <li>selected interface language;</li>
+          <li>registration date and date of last activity;</li>
+          <li>record of acceptance of the Terms of Service;</li>
+          <li>
+            listing data: title, description, price, category, city, listing status, and view
+            count;
+          </li>
+          <li>listing photo identifiers (file_id) provided by Telegram;</li>
+          <li>search subscription parameters (category, city, price range);</li>
+          <li>
+            report/complaint information (who submitted the report, which listing was reported,
+            and the reason);
+          </li>
+          <li>
+            the fact of correspondence existing between users (without storing message texts).
+          </li>
+        </ul>
+        <p>2.2. The Operator does not request or process the User's phone number.</p>
+        <p>
+          2.3. Listing photographs are not physically stored on the Operator's servers. Only
+          their unique identifiers (file_id) are stored for display via Telegram.
+        </p>
+        <p>
+          2.4. Message texts exchanged between buyers and sellers are not stored on the
+          Operator's servers.
+        </p>
+
+        <h2>3. Purposes of Data Processing</h2>
+        <p>Data is processed exclusively for:</p>
+        <ul>
+          <li>ensuring the proper functioning of the Service;</li>
+          <li>posting, searching, and displaying listings;</li>
+          <li>content moderation;</li>
+          <li>protection against spam and rule violations;</li>
+          <li>improving the performance of the Service;</li>
+          <li>complying with applicable legal requirements.</li>
+        </ul>
+
+        <h2>4. Disclosure of Data to Third Parties</h2>
+        <p>
+          4.1. The Operator does not sell or transfer personal data to third parties for
+          commercial purposes.
+        </p>
+        <p>4.2. Data may be processed:</p>
+        <ul>
+          <li>on servers ensuring the operation of the bot;</li>
+          <li>
+            for backup purposes (database backups are stored in a secure Google Drive cloud
+            storage owned by the Operator).
+          </li>
+        </ul>
+        <p>
+          4.3. Disclosure of data to government authorities is possible only in cases expressly
+          provided for by the legislation of the Republic of Uzbekistan.
+        </p>
+
+        <h2>5. Data Retention</h2>
+        <p>
+          5.1. Data is stored for the entire duration of the User's use of the Service, as well
+          as for the period necessary to fulfill legal obligations and resolve potential
+          disputes.
+        </p>
+        <p>
+          5.2. Upon deletion of a listing or account, data is anonymized or erased within a
+          reasonable timeframe, except where retention is required by law.
+        </p>
+
+        <h2>6. Security Measures</h2>
+        <p>
+          The Operator takes reasonable technical and organizational measures to protect data
+          against unauthorized access, alteration, disclosure, or destruction.
+        </p>
+
+        <h2>7. User Rights</h2>
+        <p>The User has the right to:</p>
+        <ul>
+          <li>obtain information regarding their processed personal data;</li>
+          <li>request the rectification, blocking, or erasure of their data;</li>
+          <li>
+            withdraw consent to data processing by submitting a request to the Operator via the
+            bot.
+          </li>
+        </ul>
+
+        <h2>8. Amendments to the Policy</h2>
+        <p>
+          The Operator reserves the right to amend this Policy. The current version is always
+          available within the bot. Continued use of the Service following any amendments
+          constitutes the User's acceptance of the revised Policy.
+        </p>
+
+        <h2>9. Contact Information</h2>
+        <p>
+          For all inquiries related to the processing of personal data, the User may contact the
+          Operator via the E'lar bot.
+        </p>
       </section>
     </main>
 

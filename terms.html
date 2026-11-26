@@ -10,7 +10,12 @@
   появится домен (ADR-0005).
 
   Языки: ru / uz-lat (латиница) / uz-cyr (кириллица) / en. Кириллического узбекского в
-  бот-локалях нет — этот блок заводится только здесь, поэтому и заглушка общая.
+  бот-локалях нет, поэтому этот блок существует только здесь и сверять его не с чем:
+  правки вносим сразу во все четыре редакции, иначе версии разойдутся по смыслу.
+
+  Расхождение, которое нужно закрыть: этот же текст должен лежать в docs/legal/*.md —
+  оттуда его читает бот (LegalService). Пока там заглушки, бот и эта страница показывают
+  разное, и одно из двух врёт.
 -->
 <html lang="ru">
   <head>
@@ -85,8 +90,31 @@
         line-height: 1.25;
       }
 
+      /* Дата редакции: метка под заголовком, а не часть документа — приглушена и меньше
+         кеглем, чтобы не спорить с h1. */
+      .revision-date {
+        margin: -6px 0 18px;
+        color: #5c5c5c;
+        font-size: 14px;
+      }
+
+      .panel h2 {
+        margin: 26px 0 10px;
+        font-size: 19px;
+        line-height: 1.35;
+      }
+
       .panel p {
         margin: 0 0 12px;
+      }
+
+      .panel ul {
+        margin: 0 0 12px;
+        padding-left: 22px;
+      }
+
+      .panel li {
+        margin-bottom: 6px;
       }
 
       @media (max-width: 420px) {
@@ -150,9 +178,10 @@
       </div>
 
       <!--
-        Блоки языков. Пока документ не готов, в каждом стоит заглушка TODO — её заменяет
-        юрист. lang на блоке нужен, чтобы браузер и скринридер переключали правила языка
-        вместе с табом; JS дополнительно переносит его на корень документа.
+        Блоки языков: один документ в четырёх редакциях. Структура у всех общая — h2 на
+        раздел, p на пункт, ul для перечислений, — чтобы правку можно было перенести в
+        остальные языки без переверстки. lang на блоке нужен, чтобы браузер и скринридер
+        переключали правила языка вместе с табом; JS переносит его на корень документа.
       -->
       <section
         class="panel"
@@ -163,7 +192,158 @@
         lang="ru"
       >
         <h1>Пользовательское соглашение</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Редакция от 26.11.2026</p>
+        <h2>1. Общие положения</h2>
+        <p>
+          1.1. Настоящее Пользовательское соглашение (далее — Соглашение) регулирует
+          порядок использования Telegram-бота E'lar (@elarbot_bot) (далее — Сервис).
+        </p>
+        <p>
+          1.2. Оператором Сервиса является физическое лицо (далее — Администрация).
+        </p>
+        <p>
+          1.3. Используя Сервис (в том числе начиная взаимодействие с ботом, размещая или
+          просматривая объявления), Пользователь подтверждает, что ознакомился с настоящим
+          Соглашением и принимает его условия в полном объёме.
+        </p>
+        <p>
+          1.4. В случае несогласия с условиями настоящего Соглашения Пользователь не вправе
+          использовать Сервис. Начало использования бота означает полное и безоговорочное
+          принятие всех условий Соглашения.
+        </p>
+
+        <h2>2. Предмет Соглашения</h2>
+        <p>
+          2.1. Сервис предоставляет Пользователям возможность размещать, просматривать и
+          искать объявления о товарах, услугах, недвижимости, транспорте и иных
+          предложениях.
+        </p>
+        <p>
+          2.2. Сервис является информационной площадкой и не является участником сделок
+          между Пользователями. Все переговоры, договорённости и расчёты происходят напрямую
+          между Пользователями на их собственный страх и риск.
+        </p>
+
+        <h2>3. Регистрация и аккаунт</h2>
+        <p>
+          3.1. Для полноценного использования Сервиса Пользователь использует свой аккаунт
+          Telegram.
+        </p>
+        <p>
+          3.2. Пользователь обязуется предоставлять достоверную информацию и не передавать
+          доступ к своему аккаунту третьим лицам.
+        </p>
+        <p>
+          3.3. Администрация вправе ограничить или заблокировать доступ Пользователя при
+          нарушении настоящего Соглашения.
+        </p>
+
+        <h2>4. Правила размещения объявлений</h2>
+        <p>
+          4.1. Пользователь несёт полную ответственность за содержание размещаемых
+          объявлений, включая текст, фотографии, цену и контактные данные.
+        </p>
+        <p>4.2. Запрещается размещать объявления, содержащие:</p>
+        <ul>
+          <li>товары и услуги, запрещённые законодательством Республики Узбекистан;</li>
+          <li>оружие, боеприпасы, взрывчатые вещества;</li>
+          <li>наркотические средства и связанные с ними товары и услуги;</li>
+          <li>интим-услуги и материалы сексуального характера;</li>
+          <li>поддельные документы, дипломы, печати;</li>
+          <li>финансовые пирамиды, схемы «быстрого заработка»;</li>
+          <li>призывы к насилию, экстремизму, разжиганию ненависти;</li>
+          <li>услуги такси и пассажирские перевозки (включая частный извоз);</li>
+          <li>услуги по перевозке грузов (грузоперевозки);</li>
+          <li>заведомо ложную или вводящую в заблуждение информацию;</li>
+          <li>требования предоплаты до встречи или осмотра в подозрительной форме;</li>
+          <li>спам, дублирующие объявления и накрутку.</li>
+        </ul>
+        <p>
+          4.3. Администрация вправе без предварительного уведомления удалять объявления и
+          ограничивать доступ Пользователя при нарушении правил, а также направлять
+          объявления на дополнительную проверку.
+        </p>
+        <p>
+          4.4. Пользователь соглашается с возможностью автоматической и ручной модерации
+          объявлений.
+        </p>
+
+        <h2>5. Лимиты и порядок использования</h2>
+        <p>
+          5.1. Администрация вправе устанавливать лимиты на количество активных объявлений и
+          частоту их размещения.
+        </p>
+        <p>
+          5.2. Объявления могут автоматически скрываться по истечении определённого срока.
+        </p>
+        <p>
+          5.3. Пользователь может редактировать и удалять свои объявления в пределах
+          функционала Сервиса.
+        </p>
+
+        <h2>6. Ограничение ответственности</h2>
+        <p>6.1. Сервис предоставляется «как есть».</p>
+        <p>6.2. Администрация не несёт ответственности за:</p>
+        <ul>
+          <li>достоверность информации в объявлениях;</li>
+          <li>качество, безопасность и соответствие товаров и услуг описанию;</li>
+          <li>действия и бездействие Пользователей;</li>
+          <li>убытки, возникшие в результате сделок или общения между Пользователями;</li>
+          <li>временную недоступность Сервиса.</li>
+        </ul>
+        <p>
+          6.3. Все сделки заключаются и исполняются Пользователями самостоятельно.
+        </p>
+
+        <h2>7. Жалобы</h2>
+        <p>
+          7.1. Пользователь вправе сообщить о нарушении правил через функционал жалобы в
+          боте (если доступен) или иным способом, указанным Администрацией.
+        </p>
+        <p>
+          7.2. Администрация рассматривает обращения в разумные сроки, но не обязана
+          выступать арбитром в спорах между Пользователями.
+        </p>
+
+        <h2>8. Платные услуги</h2>
+        <p>
+          8.1. На момент принятия Соглашения основные функции Сервиса предоставляются
+          бесплатно.
+        </p>
+        <p>
+          8.2. В дальнейшем Администрация вправе вводить платные услуги (продвижение
+          объявлений и другие). Условия таких услуг будут дополнительно доведены до
+          Пользователей.
+        </p>
+
+        <h2>9. Персональные данные</h2>
+        <p>
+          9.1. Используя Сервис, Пользователь даёт согласие на обработку данных, необходимых
+          для работы бота (идентификатор Telegram, имя пользователя, содержимое объявлений,
+          контактные данные, указанные в объявлениях).
+        </p>
+        <p>
+          9.2. Данные используются исключительно для функционирования Сервиса и не передаются
+          третьим лицам, за исключением случаев, предусмотренных законодательством.
+        </p>
+
+        <h2>10. Изменение Соглашения</h2>
+        <p>
+          10.1. Администрация вправе изменять настоящее Соглашение. Актуальная версия всегда
+          доступна в боте.
+        </p>
+        <p>
+          10.2. Продолжение использования Сервиса после изменений означает согласие
+          Пользователя с новой редакцией.
+        </p>
+
+        <h2>11. Заключительные положения</h2>
+        <p>
+          11.1. К настоящему Соглашению применяется законодательство Республики Узбекистан.
+        </p>
+        <p>
+          11.2. По всем вопросам можно обращаться к Администрации через бота.
+        </p>
       </section>
 
       <section
@@ -176,7 +356,169 @@
         hidden
       >
         <h1>Foydalanuvchi shartnomasi</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Tahrir sanasi: 26.11.2026</p>
+        <h2>1. Umumiy qoidalar</h2>
+        <p>
+          1.1. Ushbu Foydalanuvchi shartnomasi (keyingi oʻrinlarda — Shartnoma) E'lar
+          Telegram-botidan (@elarbot_bot) (keyingi oʻrinlarda — Xizmat) foydalanish tartibini
+          belgilaydi.
+        </p>
+        <p>
+          1.2. Xizmat operatori jismoniy shaxs hisoblanadi (keyingi oʻrinlarda — Maʼmuriyat).
+        </p>
+        <p>
+          1.3. Xizmatdan foydalanish orqali (jumladan, bot bilan oʻzaro aloqani boshlash,
+          eʼlonlarni joylashtirish yoki koʻrib chiqish orqali) Foydalanuvchi ushbu Shartnoma
+          bilan tanishganligini va uning shartlarini toʻliq hajmda qabul qilishini tasdiqlaydi.
+        </p>
+        <p>
+          1.4. Ushbu Shartnoma shartlariga rozi boʻlmagan taqdirda, Foydalanuvchi Xizmatdan
+          foydalanish huquqiga ega emas. Botdan foydalanishni boshlash Shartnomaning barcha
+          shartlarini toʻliq va soʻzsiz qabul qilishni anglatadi.
+        </p>
+
+        <h2>2. Shartnoma predmeti</h2>
+        <p>
+          2.1. Xizmat Foydalanuvchilarga tovarlar, xizmatlar, koʻchmas mulk, transport va
+          boshqa takliflar haqidagi eʼlonlarni joylashtirish, koʻrib chiqish hamda qidirish
+          imkoniyatini beradi.
+        </p>
+        <p>
+          2.2. Xizmat axborot maydonchasi hisoblanadi va Foydalanuvchilar oʻrtasidagi
+          bitimlarning ishtirokchisi emas. Barcha muzokaralar, kelishuvlar va hisob-kitoblar
+          bevosita Foydalanuvchilar oʻrtasida ularning oʻz tavakkalchiligi ostida amalga
+          oshiriladi.
+        </p>
+
+        <h2>3. Roʻyxatdan oʻtish va akkaunt</h2>
+        <p>
+          3.1. Xizmatdan toʻlaqonli foydalanish uchun Foydalanuvchi oʻzining Telegram
+          akkauntidan foydalanadi.
+        </p>
+        <p>
+          3.2. Foydalanuvchi ishonchli maʼlumotlarni taqdim etish va oʻz akkauntiga kirish
+          huquqini uchinchi shaxslarga bermaslik majburiyatini oladi.
+        </p>
+        <p>
+          3.3. Maʼmuriyat ushbu Shartnoma buzilgan taqdirda Foydalanuvchining Xizmatga
+          kirishini cheklash yoki bloklash huquqiga ega.
+        </p>
+
+        <h2>4. Eʼlonlarni joylashtirish qoidalari</h2>
+        <p>
+          4.1. Foydalanuvchi joylashtirilayotgan eʼlonlar mazmuni, jumladan matn, fotosuratlar,
+          narx va aloqa maʼlumotlari uchun toʻliq javobgar boʻladi.
+        </p>
+        <p>4.2. Quyidagilarni oʻz ichiga olgan eʼlonlarni joylashtirish taqiqlanadi:</p>
+        <ul>
+          <li>Oʻzbekiston Respublikasi qonunchiligi bilan taqiqlangan tovarlar va xizmatlar;</li>
+          <li>qurol-yarogʻ, oʻq-dorilar, portlovchi moddalar;</li>
+          <li>giyohvandlik vositalari va ular bilan bogʻliq tovarlar hamda xizmatlar;</li>
+          <li>intim xizmatlar va shahvoniy xususiyatga ega materiallar;</li>
+          <li>qalbaki hujjatlar, diplomlar, muhrlar;</li>
+          <li>moliyaviy piramidalar, «tez boyib ketish» sxemalari;</li>
+          <li>zoʻravonlikka, ekstremizmga, adovat qoʻzgʻatishga daʼvatlar;</li>
+          <li>taksi va yoʻlovchi tashish xizmatlari (jumladan, xususiy kira);</li>
+          <li>yuk tashish xizmatlari (yuk tashuvlari);</li>
+          <li>bila turib yolgʻon yoki chalgʻituvchi maʼlumotlar;</li>
+          <li>
+            uchrashuv yoki koʻzdan kechirishdan oldin shubhali shaklda oldindan toʻlovni talab
+            qilish;
+          </li>
+          <li>spam, takroriy eʼlonlar va sunʼiy koʻrsatkichlarni oshirish (nakrutka).</li>
+        </ul>
+        <p>
+          4.3. Maʼmuriyat qoidalar buzilgan taqdirda oldindan ogohlantirmasdan eʼlonlarni
+          oʻchirish va Foydalanuvchining kirishini cheklash, shuningdek eʼlonlarni qoʻshimcha
+          tekshiruvga yuborish huquqiga ega.
+        </p>
+        <p>
+          4.4. Foydalanuvchi eʼlonlarning avtomatik va qoʻlda moderatsiya qilinishi
+          mumkinligiga rozilik bildiradi.
+        </p>
+
+        <h2>5. Cheklovlar (limitlar) va foydalanish tartibi</h2>
+        <p>
+          5.1. Maʼmuriyat faol eʼlonlar soni va ularni joylashtirish davriyligiga nisbatan
+          cheklovlar oʻrnatish huquqiga ega.
+        </p>
+        <p>
+          5.2. Eʼlonlar maʼlum bir muddat oʻtgandan soʻng avtomatik ravishda yashirilishi
+          mumkin.
+        </p>
+        <p>
+          5.3. Foydalanuvchi Xizmat funksionali doirasida oʻz eʼlonlarini tahrirlashi va
+          oʻchirishi mumkin.
+        </p>
+
+        <h2>6. Javobgarlikni cheklash</h2>
+        <p>6.1. Xizmat «boricha» («as is») tamoyili asosida taqdim etiladi.</p>
+        <p>6.2. Maʼmuriyat quyidagilar uchun javobgar emas:</p>
+        <ul>
+          <li>eʼlonlardagi maʼlumotlarning ishonchliligi;</li>
+          <li>tovarlar va xizmatlarning sifati, xavfsizligi hamda tavsifga muvofiqligi;</li>
+          <li>Foydalanuvchilarning harakatlari va harakatsizligi;</li>
+          <li>
+            Foydalanuvchilar oʻrtasidagi bitimlar yoki muloqot natijasida yuzaga kelgan
+            zararlar;
+          </li>
+          <li>Xizmatning vaqtincha ishlamay qolishi.</li>
+        </ul>
+        <p>
+          6.3. Barcha bitimlar Foydalanuvchilar tomonidan mustaqil ravishda tuziladi va ijro
+          etiladi.
+        </p>
+
+        <h2>7. Shikoyatlar</h2>
+        <p>
+          7.1. Foydalanuvchi qoidabuzarlik haqida botdagi shikoyat qilish funksionali orqali
+          (agar mavjud boʻlsa) yoki Maʼmuriyat koʻrsatgan boshqa usulda xabar berish huquqiga
+          ega.
+        </p>
+        <p>
+          7.2. Maʼmuriyat murojaatlarni oqilona muddatlarda koʻrib chiqadi, biroq
+          Foydalanuvchilar oʻrtasidagi nizolarda hakam (arbitr) sifatida ishtirok etishga
+          majbur emas.
+        </p>
+
+        <h2>8. Pullik xizmatlar</h2>
+        <p>
+          8.1. Shartnoma qabul qilingan paytda Xizmatning asosiy funksiyalari bepul taqdim
+          etiladi.
+        </p>
+        <p>
+          8.2. Kelgusida Maʼmuriyat pullik xizmatlarni (eʼlonlarni ilgari surish va boshqalar)
+          joriy etish huquqiga ega. Bunday xizmatlarning shartlari Foydalanuvchilarga qoʻshimcha
+          ravishda yetkaziladi.
+        </p>
+
+        <h2>9. Shaxsga doir maʼlumotlar</h2>
+        <p>
+          9.1. Xizmatdan foydalanish orqali Foydalanuvchi bot ishlashi uchun zarur boʻlgan
+          maʼlumotlarga (Telegram identifikatori, foydalanuvchi nomi, eʼlonlar mazmuni,
+          eʼlonlarda koʻrsatilgan aloqa maʼlumotlari) ishlov berishga rozilik beradi.
+        </p>
+        <p>
+          9.2. Maʼlumotlar faqat Xizmatning ishlashini taʼminlash uchun ishlatiladi va
+          qonunchilikda nazarda tutilgan hollar bundan mustasno, uchinchi shaxslarga
+          berilmaydi.
+        </p>
+
+        <h2>10. Shartnomani oʻzgartirish</h2>
+        <p>
+          10.1. Maʼmuriyat ushbu Shartnomaga oʻzgartirishlar kiritish huquqiga ega.
+          Shartnomaning dolzarb tahriri har doim botda mavjud.
+        </p>
+        <p>
+          10.2. Oʻzgartirishlar kiritilgandan soʻng Xizmatdan foydalanishni davom ettirish
+          Foydalanuvchining yangi tahrirga roziligini anglatadi.
+        </p>
+
+        <h2>11. Yakuniy qoidalar</h2>
+        <p>
+          11.1. Ushbu Shartnomaga nisbatan Oʻzbekiston Respublikasi qonunchiligi qoʻllaniladi.
+        </p>
+        <p>11.2. Barcha savollar yuzasidan bot orqali Maʼmuriyatga murojaat qilish mumkin.</p>
       </section>
 
       <section
@@ -189,7 +531,167 @@
         hidden
       >
         <h1>Фойдаланувчи шартномаси</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Таҳрир санаси: 26.11.2026</p>
+        <h2>1. Умумий қоидалар</h2>
+        <p>
+          1.1. Ушбу Фойдаланувчи шартномаси (кейинги ўринларда — Шартнома) E'lar
+          Telegram-ботидан (@elarbot_bot) (кейинги ўринларда — Хизмат) фойдаланиш тартибини
+          белгилайди.
+        </p>
+        <p>
+          1.2. Хизмат оператори жисмоний шахс ҳисобланади (кейинги ўринларда — Маъмурият).
+        </p>
+        <p>
+          1.3. Хизматдан фойдаланиш орқали (жумладан, бот билан ўзаро алоқани бошлаш,
+          эълонларни жойлаштириш ёки кўриб чиқиш орқали) Фойдаланувчи ушбу Шартнома билан
+          танишганлигини ва унинг шартларини тўлиқ ҳажмда қабул қилишини тасдиқлайди.
+        </p>
+        <p>
+          1.4. Ушбу Шартнома шартларига рози бўлмаган тақдирда, Фойдаланувчи Хизматдан
+          фойдаланиш ҳуқуқига эга эмас. Ботдан фойдаланишни бошлаш Шартноманинг барча
+          шартларини тўлиқ ва сўзсиз қабул қилишни англатади.
+        </p>
+
+        <h2>2. Шартнома предмети</h2>
+        <p>
+          2.1. Хизмат Фойдаланувчиларга товарлар, хизматлар, кўчмас мулк, транспорт ва
+          бошқа таклифлар ҳақидаги эълонларни жойлаштириш, кўриб чиқиш ҳамда қидириш
+          имкониятини беради.
+        </p>
+        <p>
+          2.2. Хизмат ахборот майдончаси ҳисобланади ва Фойдаланувчилар ўртасидаги
+          битимларнинг иштирокчиси эмас. Барча музокаралар, келишувлар ва ҳисоб-китоблар
+          бевосита Фойдаланувчилар ўртасида уларнинг ўз таваккалчилиги остида амалга
+          оширилади.
+        </p>
+
+        <h2>3. Рўйхатдан ўтиш ва аккаунт</h2>
+        <p>
+          3.1. Хизматдан тўлақонли фойдаланиш учун Фойдаланувчи ўзининг Telegram аккаунтидан
+          фойдаланади.
+        </p>
+        <p>
+          3.2. Фойдаланувчи ишончли маълумотларни тақдим этиш ва ўз аккаунтига кириш
+          ҳуқуқини учинчи шахсларга бермаслик мажбуриятини олади.
+        </p>
+        <p>
+          3.3. Маъмурият ушбу Шартнома бузилган тақдирда Фойдаланувчининг Хизматга киришини
+          чеклаш ёки блоклаш ҳуқуқига эга.
+        </p>
+
+        <h2>4. Эълонларни жойлаштириш қоидалари</h2>
+        <p>
+          4.1. Фойдаланувчи жойлаштирилаётган эълонлар мазмуни, жумладан матн, фотосуратлар,
+          нарх ва алоқа маълумотлари учун тўлиқ жавобгар бўлади.
+        </p>
+        <p>4.2. Қуйидагиларни ўз ичига олган эълонларни жойлаштириш тақиқланади:</p>
+        <ul>
+          <li>Ўзбекистон Республикаси қонунчилиги билан тақиқланган товарлар ва хизматлар;</li>
+          <li>қурол-яроғ, ўқ-дорилар, портловчи моддалар;</li>
+          <li>гиёҳвандлик воситалари ва улар билан боғлиқ товарлар ҳамда хизматлар;</li>
+          <li>интим хизматлар ва шаҳвоний хусусиятга эга материаллар;</li>
+          <li>қалбаки ҳужжатлар, дипломлар, муҳрлар;</li>
+          <li>молиявий пирамидалар, «тез бойиб кетиш» схемалари;</li>
+          <li>зўравонликка, экстремизмга, адоват қўзғатишга даъватлар;</li>
+          <li>такси ва йўловчи ташиш хизматлари (жумладан, хусусий кира);</li>
+          <li>юк ташиш хизматлари (юк ташувлари);</li>
+          <li>била туриб ёлғон ёки чалғитувчи маълумотлар;</li>
+          <li>
+            учрашув ёки кўздан кечиришдан олдин шубҳали шаклда олдиндан тўловни талаб
+            қилиш;
+          </li>
+          <li>спам, такрорий эълонлар ва сунъий кўрсаткичларни ошириш (накрутка).</li>
+        </ul>
+        <p>
+          4.3. Маъмурият қоидалар бузилган тақдирда олдиндан огоҳлантирмасдан эълонларни
+          ўчириш ва Фойдаланувчининг киришини чеклаш, шунингдек эълонларни қўшимча
+          текширувга юбориш ҳуқуқига эга.
+        </p>
+        <p>
+          4.4. Фойдаланувчи эълонларнинг автоматик ва қўлда модерация қилиниши
+          мумкинлигига розилик билдиради.
+        </p>
+
+        <h2>5. Чекловлар (лимитлар) ва фойдаланиш тартиби</h2>
+        <p>
+          5.1. Маъмурият фаол эълонлар сони ва уларни жойлаштириш даврийлигига нисбатан
+          чекловлар ўрнатиш ҳуқуқига эга.
+        </p>
+        <p>
+          5.2. Эълонлар маълум бир муддат ўтгандан сўнг автоматик равишда яширилиши мумкин.
+        </p>
+        <p>
+          5.3. Фойдаланувчи Хизмат функционали доирасида ўз эълонларини таҳрирлаши ва
+          ўчириши мумкин.
+        </p>
+
+        <h2>6. Жавобгарликни чеклаш</h2>
+        <p>6.1. Хизмат «борича» («as is») тамойили асосида тақдим этилади.</p>
+        <p>6.2. Маъмурият қуйидагилар учун жавобгар эмас:</p>
+        <ul>
+          <li>эълонлардаги маълумотларнинг ишончлилиги;</li>
+          <li>товарлар ва хизматларнинг сифати, хавфсизлиги ҳамда тавсифга мувофиқлиги;</li>
+          <li>Фойдаланувчиларнинг ҳаракатлари ва ҳаракатсизлиги;</li>
+          <li>
+            Фойдаланувчилар ўртасидаги битимлар ёки мулоқот натижасида юзага келган
+            зарарлар;
+          </li>
+          <li>Хизматнинг вақтинча ишламай қолиши.</li>
+        </ul>
+        <p>
+          6.3. Барча битимлар Фойдаланувчилар томонидан мустақил равишда тузилади ва ижро
+          этилади.
+        </p>
+
+        <h2>7. Шикоятлар</h2>
+        <p>
+          7.1. Фойдаланувчи қоидабузарлик ҳақида ботдаги шикоят қилиш функционали орқали
+          (агар мавжуд бўлса) ёки Маъмурият кўрсатган бошқа усулда хабар бериш ҳуқуқига эга.
+        </p>
+        <p>
+          7.2. Маъмурият мурожаатларни оқилона муддатларда кўриб чиқади, бироқ
+          Фойдаланувчилар ўртасидаги низоларда ҳакам (арбитр) сифатида иштирок этишга
+          мажбур эмас.
+        </p>
+
+        <h2>8. Пуллик хизматлар</h2>
+        <p>
+          8.1. Шартнома қабул қилинган пайтда Хизматнинг асосий функциялари бепул тақдим
+          этилади.
+        </p>
+        <p>
+          8.2. Келгусида Маъмурият пуллик хизматларни (эълонларни илгари суриш ва бошқалар)
+          жорий этиш ҳуқуқига эга. Бундай хизматларнинг шартлари Фойдаланувчиларга қўшимча
+          равишда етказилади.
+        </p>
+
+        <h2>9. Шахсга доир маълумотлар</h2>
+        <p>
+          9.1. Хизматдан фойдаланиш орқали Фойдаланувчи бот ишлаши учун зарур бўлган
+          маълумотларга (Telegram идентификатори, фойдаланувчи номи, эълонлар мазмуни,
+          эълонларда кўрсатилган алоқа маълумотлари) ишлов беришга розилик беради.
+        </p>
+        <p>
+          9.2. Маълумотлар фақат Хизматнинг ишлашини таъминлаш учун ишлатилади ва
+          қонунчиликда назарда тутилган ҳоллар бундан мустасно, учинчи шахсларга
+          берилмайди.
+        </p>
+
+        <h2>10. Шартномани ўзгартириш</h2>
+        <p>
+          10.1. Маъмурият ушбу Шартномага ўзгартиришлар киритиш ҳуқуқига эга.
+          Шартноманинг долзарб таҳрири ҳар доим ботда мавжуд.
+        </p>
+        <p>
+          10.2. Ўзгартиришлар киритилгандан сўнг Хизматдан фойдаланишни давом эттириш
+          Фойдаланувчининг янги таҳрирга розилигини англатади.
+        </p>
+
+        <h2>11. Якуний қоидалар</h2>
+        <p>
+          11.1. Ушбу Шартномага нисбатан Ўзбекистон Республикаси қонунчилиги қўлланилади.
+        </p>
+        <p>11.2. Барча саволлар юзасидан бот орқали Маъмуриятга мурожаат қилиш мумкин.</p>
       </section>
 
       <section
@@ -202,7 +704,160 @@
         hidden
       >
         <h1>Terms of Use</h1>
-        <p>TODO: Вставить текст.</p>
+        <p class="revision-date">Revision date: 26.11.2026</p>
+        <h2>1. General Provisions</h2>
+        <p>
+          1.1. This Terms of Use Agreement (hereinafter referred to as the "Agreement")
+          governs the use of the E'lar Telegram bot (@elarbot_bot) (hereinafter referred to as
+          the "Service").
+        </p>
+        <p>
+          1.2. The operator of the Service is an individual (hereinafter referred to as the
+          "Administration").
+        </p>
+        <p>
+          1.3. By using the Service (including initiating interaction with the bot, posting or
+          viewing listings), the User confirms that they have read this Agreement and accept
+          its terms in full.
+        </p>
+        <p>
+          1.4. In the event of disagreement with the terms of this Agreement, the User is not
+          entitled to use the Service. Commencing use of the bot constitutes full and
+          unconditional acceptance of all terms of this Agreement.
+        </p>
+
+        <h2>2. Subject of the Agreement</h2>
+        <p>
+          2.1. The Service provides Users with the ability to post, view and search for
+          listings regarding goods, services, real estate, vehicles and other offers.
+        </p>
+        <p>
+          2.2. The Service acts solely as an information platform and is not a party to any
+          transactions between Users. All negotiations, agreements and settlements occur
+          directly between Users at their own sole risk.
+        </p>
+
+        <h2>3. Registration and Account</h2>
+        <p>
+          3.1. To fully utilise the Service, the User uses their personal Telegram account.
+        </p>
+        <p>
+          3.2. The User undertakes to provide accurate information and not to transfer access
+          to their account to third parties.
+        </p>
+        <p>
+          3.3. The Administration reserves the right to restrict or block the User's access in
+          the event of a breach of this Agreement.
+        </p>
+
+        <h2>4. Listing Rules</h2>
+        <p>
+          4.1. The User bears full responsibility for the content of posted listings, including
+          text, photographs, pricing and contact details.
+        </p>
+        <p>4.2. It is strictly prohibited to post listings containing:</p>
+        <ul>
+          <li>goods and services prohibited by the legislation of the Republic of Uzbekistan;</li>
+          <li>weapons, ammunition and explosives;</li>
+          <li>narcotic drugs and related goods or services;</li>
+          <li>adult/escort services and sexually explicit materials;</li>
+          <li>forged documents, diplomas and official seals;</li>
+          <li>financial pyramids and "get-rich-quick" schemes;</li>
+          <li>incitement to violence, extremism or hatred;</li>
+          <li>taxi and passenger transportation services (including private rideshare);</li>
+          <li>cargo transportation and freight services;</li>
+          <li>knowingly false or misleading information;</li>
+          <li>
+            suspicious requests for prepayment prior to an in-person meeting or inspection;
+          </li>
+          <li>spam, duplicate listings and artificial engagement manipulation.</li>
+        </ul>
+        <p>
+          4.3. The Administration reserves the right to remove listings and restrict User access
+          without prior notice in the event of a rule violation, as well as to submit listings
+          for additional review.
+        </p>
+        <p>
+          4.4. The User agrees to the possibility of both automated and manual moderation of
+          listings.
+        </p>
+
+        <h2>5. Limits and Terms of Use</h2>
+        <p>
+          5.1. The Administration reserves the right to set limits on the number of active
+          listings and the frequency of their posting.
+        </p>
+        <p>
+          5.2. Listings may be automatically hidden after a certain period of time.
+        </p>
+        <p>
+          5.3. The User may edit and delete their listings within the available functionality
+          of the Service.
+        </p>
+
+        <h2>6. Limitation of Liability</h2>
+        <p>6.1. The Service is provided on an "as is" basis.</p>
+        <p>6.2. The Administration shall not be liable for:</p>
+        <ul>
+          <li>the accuracy or reliability of information contained in listings;</li>
+          <li>the quality, safety or conformity of goods and services to their descriptions;</li>
+          <li>the acts or omissions of Users;</li>
+          <li>any losses or damages arising from transactions or communications between Users;</li>
+          <li>temporary unavailability or downtime of the Service.</li>
+        </ul>
+        <p>
+          6.3. All transactions are concluded and executed by Users independently.
+        </p>
+
+        <h2>7. Complaints and Reports</h2>
+        <p>
+          7.1. The User has the right to report a violation of the rules via the reporting
+          feature in the bot (if available) or by any other means specified by the
+          Administration.
+        </p>
+        <p>
+          7.2. The Administration reviews inquiries within a reasonable timeframe, but is under
+          no obligation to act as an arbitrator in disputes between Users.
+        </p>
+
+        <h2>8. Paid Services</h2>
+        <p>
+          8.1. At the time of accepting this Agreement, the core features of the Service are
+          provided free of charge.
+        </p>
+        <p>
+          8.2. In the future, the Administration reserves the right to introduce paid services
+          (such as listing promotion and others). The terms of such services will be
+          communicated to Users separately.
+        </p>
+
+        <h2>9. Personal Data</h2>
+        <p>
+          9.1. By using the Service, the User consents to the processing of data necessary for
+          the operation of the bot (Telegram ID, username, listing content and contact details
+          specified in the listings).
+        </p>
+        <p>
+          9.2. Data is used exclusively for the functioning of the Service and is not disclosed
+          to third parties, except as required by applicable law.
+        </p>
+
+        <h2>10. Amendments to the Agreement</h2>
+        <p>
+          10.1. The Administration reserves the right to amend this Agreement. The current
+          version is always available within the bot.
+        </p>
+        <p>
+          10.2. Continued use of the Service following any amendments constitutes the User's
+          acceptance of the revised Agreement.
+        </p>
+
+        <h2>11. Final Provisions</h2>
+        <p>
+          11.1. This Agreement shall be governed by and construed in accordance with the laws of
+          the Republic of Uzbekistan.
+        </p>
+        <p>11.2. For all inquiries, Users may contact the Administration via the bot.</p>
       </section>
     </main>
 
